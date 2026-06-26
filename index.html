@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Premium Glassmorphic Calculator</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg-gradient: linear-gradient(135deg, #0f172a, #1e293b);
+        --calc-bg: rgba(15, 23, 42, 0.65);
+        --btn-number: #334155;
+        --btn-number-hover: #475569;
+        --btn-operator: #f97316;
+        --btn-operator-hover: #ea580c;
+        --btn-util: #64748b;
+        --btn-util-hover: #475569;
+        --btn-clear: #ef4444;
+        --btn-clear-hover: #dc2626;
+        --btn-equal: #22c55e;
+        --btn-equal-hover: #16a34a;
+        --text-primary: #f8fafc;
+      }
+
+      body {
+        background: var(--bg-gradient);
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        margin: 0;
+        padding: 20px;
+      }
+
+      /* Premium Glassmorphic Container */
+      .calc-container {
+        width: 100%;
+        max-width: 380px;
+        background: var(--calc-bg);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        padding: 28px;
+        border-radius: 32px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+      }
+
+      /* UX Typography & Screen Display */
+      .screen-wrapper {
+        background: rgba(0, 0, 0, 0.25);
+        border-radius: 18px;
+        padding: 12px 16px;
+        margin-bottom: 24px;
+        border: 1px solid rgba(255, 255, 255, 0.03);
+      }
+
+      .history-log {
+        height: 22px;
+        font-size: 14px;
+        color: #94a3b8;
+        text-align: right;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        font-weight: 400;
+      }
+
+      .display-main {
+        height: 55px;
+        font-size: 38px;
+        font-weight: 300;
+        text-align: right;
+        background: transparent;
+        color: var(--text-primary);
+        border: none;
+        padding: 0;
+        letter-spacing: -0.5px;
+      }
+
+      .display-main:focus {
+        background: transparent;
+        color: var(--text-primary);
+        box-shadow: none;
+      }
+
+      /* Grid Button Custom Styles */
+      .btn-calc {
+        height: 62px;
+        font-size: 22px;
+        font-weight: 500;
+        border-radius: 18px;
+        border: none;
+        color: var(--text-primary);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+      }
+
+      /* Dynamic UI Color Palette assignment */
+      .btn-num { background: var(--btn-number); }
+      .btn-num:hover { background: var(--btn-number-hover); }
+
+      .btn-op { background: var(--btn-operator); }
+      .btn-op:hover { background: var(--btn-operator-hover); }
+
+      .btn-ut { background: var(--btn-util); }
+      .btn-ut:hover { background: var(--btn-util-hover); }
+
+      .btn-clr { background: var(--btn-clear); }
+      .btn-clr:hover { background: var(--btn-clear-hover); }
+
+      .btn-eq { background: var(--btn-equal); }
+      .btn-eq:hover { background: var(--btn-equal-hover); }
+
+      /* Tactile Press Animations */
+      .btn-calc:active {
+        transform: scale(0.94);
+        filter: brightness(0.85);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="calc-container">
+      <div class="screen-wrapper">
+        <div id="history" class="history-log"></div>
+        <input type="text" id="display" class="form-control display-main" value="0" readonly />
+      </div>
+
+      <div class="row g-2">
+        <div class="col-3">
+          <button class="btn btn-calc btn-clr w-100" onclick="clearDisplay()">AC</button>
+        </div>
+        <div class="col-3">
+          <button class="btn btn-calc btn-ut w-100" onclick="deleteLast()">
+            <i class="bi bi-backspace"></i>
+          </button>
+        </div>
+        <div class="col-3">
+          <button class="btn btn-calc btn-ut w-100" onclick="appendOperator('%')">%</button>
+        </div>
+        <div class="col-3">
+          <button class="btn btn-calc btn-op w-100" onclick="appendOperator('/')">÷</button>
+        </div>
+
+        <div class="col-3"><button class="btn btn-calc btn-num w-100" onclick="appendNumber('7')">7</button></div>
+        <div class="col-3"><button class="btn btn-calc btn-num w-100" onclick="appendNumber('8')">8</button></div>
+        <div class="col-3"><button class="btn btn-calc btn-num w-100" onclick="appendNumber('9')">9</button></div>
+        <div class="col-3">
+          <button class="btn btn-calc btn-op w-100" onclick="appendOperator('*')">×</button>
+        </div>
+
+        <div class="col-3"><button class="btn btn-calc btn-num w-100" onclick="appendNumber('4')">4</button></div>
+        <div class="col-3"><button class="btn btn-calc btn-num w-100" onclick="appendNumber('5')">5</button></div>
+        <div class="col-3"><button class="btn btn-calc btn-num w-100" onclick="appendNumber('6')">6</button></div>
+        <div class="col-3">
+          <button class="btn btn-calc btn-op w-100" onclick="appendOperator('-')">−</button>
+        </div>
+
+        <div class="col-3"><button class="btn btn-calc btn-num w-100" onclick="appendNumber('1')">1</button></div>
+        <div class="col-3"><button class="btn btn-calc btn-num w-100" onclick="appendNumber('2')">2</button></div>
+        <div class="col-3"><button class="btn btn-calc btn-num w-100" onclick="appendNumber('3')">3</button></div>
+        <div class="col-3">
+          <button class="btn btn-calc btn-op w-100" onclick="appendOperator('+')">+</button>
+        </div>
+
+        <div class="col-3">
+          <button class="btn btn-calc btn-ut w-100" onclick="calculateSquare()">x²</button>
+        </div>
+        <div class="col-3">
+          <button class="btn btn-calc btn-ut w-100" onclick="calculateRoot()">√</button>
+        </div>
+        <div class="col-3"><button class="btn btn-calc btn-num w-100" onclick="appendNumber('0')">0</button></div>
+        <div class="col-3">
+          <button class="btn btn-calc btn-eq w-100" onclick="calculateResult()">=</button>
+        </div>
+
+        <div class="col-6">
+          <button class="btn btn-calc btn-num w-100" onclick="appendDecimal()">.</button>
+        </div>
+        <div class="col-6">
+          <button class="btn btn-calc btn-num w-100" onclick="toggleSign()">±</button>
+        </div>
+      </div>
+    </div>
+
+  <script src="app.js"></script>
+  </body>
+</html>
